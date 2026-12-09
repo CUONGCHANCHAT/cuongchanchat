@@ -4,8 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#173d32">
-  <meta name="description" content="CƯỜNG CHÂN CHẤT (v1.0) — Sống thật, sống tử tế, sống có ích. Câu chuyện về sức khỏe, marathon 21km, học AI ở tuổi 55 và lòng biết ơn của Lăng Đình Cường.">
-  <title>CƯỜNG CHÂN CHẤT | Sống thật – Sống tử tế – Sống có ích (v1.0)</title>
+  <meta name="description" content="CƯỜNG CHÂN CHẤT (v1.1) — Sống thật, sống tử tế, sống có ích. Không gian chia sẻ câu chuyện, bổ sung thông tin liên hệ, lưu giữ hình ảnh và viết bài của Lăng Đình Cường.">
+  <title>CƯỜNG CHÂN CHẤT | Sống thật – Sống tử tế – Sống có ích (v1.1)</title>
   
   <!-- Phông chữ Google Fonts chuẩn mực cho việc đọc sách -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -33,13 +33,13 @@
         <a href="#hanh-trinh">Hành trình</a>
         <a href="#gia-tri">Giá trị sống</a>
         <a href="#goc-viet">Góc chia sẻ</a>
+        <a href="#thu-vien-anh">Hình ảnh</a>
         <a href="#so-tay">Sổ biết ơn</a>
         <a href="#ket-noi">Kết nối</a>
       </nav>
 
       <!-- Thanh công cụ tiện ích (Âm thanh, Cỡ chữ, Theme) -->
       <div class="nav-tools">
-        <!-- Nút âm thanh thiên nhiên thư thái -->
         <button class="tool-btn ambient-btn" id="ambientToggleBtn" title="Bật âm thanh thiên nhiên thư thái">
           <span class="sound-icon">🍃</span>
           <span class="sound-wave">
@@ -47,14 +47,11 @@
           </span>
         </button>
 
-        <!-- Nút chỉnh cỡ chữ -->
         <button class="tool-btn" id="fontDecBtn" title="Giảm cỡ chữ">A-</button>
         <button class="tool-btn" id="fontIncBtn" title="Tăng cỡ chữ">A+</button>
 
-        <!-- Nút đổi giao diện đọc (Mộc / Sách / Đêm) -->
         <button class="tool-btn" id="themeToggleBtn" title="Đổi màu sắc đọc sách">🌿 Mộc</button>
 
-        <!-- Nút mở menu di động -->
         <button class="menu-btn" id="menuBtn" aria-label="Mở menu điều hướng">☰</button>
       </div>
     </div>
@@ -67,14 +64,15 @@
     <section class="hero">
       <div class="wrap hero-grid">
         <div>
-          <span class="eyebrow">Người truyền lực bằng đời sống thực</span>
+          <span class="eyebrow">Người truyền lực bằng đời sống thực · v1.1</span>
           <h1>Sống thật.<br><span>Sống tử tế.</span><br>Sống có ích.</h1>
-          <p>Tôi là <strong>Lăng Đình Cường</strong>. Tôi không kể chuyện để tỏ ra mình giỏi hơn ai. Tôi chỉ muốn chia sẻ những điều đã trải qua, những bài học từ vực sâu bệnh tật đến đường chạy marathon 21km và niềm say mê học công nghệ ở tuổi 55.</p>
+          <p>Tôi là <strong>Lăng Đình Cường</strong>. Tôi không kể chuyện để tỏ ra mình giỏi hơn ai. Tôi chỉ muốn chia sẻ những điều đã trải qua, những bài học từ vực sâu bệnh tật đến đường chạy marathon 21km, niềm say mê học công nghệ ở tuổi 55 — và mở rộng góc nhỏ này để bạn cùng <strong>bổ sung thông tin, hình ảnh và bài viết</strong> lưu giữ kỷ niệm.</p>
           <div class="hero-quote">“Càng đi xa, càng cần biết đường trở về.”</div>
           <div class="actions">
             <a class="btn btn-gold" href="#cau-chuyen">Đọc câu chuyện của tôi</a>
+            <a class="btn btn-outline" href="#goc-viet">✍️ Viết bài &amp; Chia sẻ</a>
+            <a class="btn btn-outline" href="#thu-vien-anh">🖼️ Thêm hình ảnh</a>
             <button class="btn btn-ai" data-open-ai="true">💬 Trò chuyện cùng AI Chú Cường</button>
-            <a class="btn btn-outline" href="#goc-viet">Ghé góc chia sẻ</a>
           </div>
         </div>
 
@@ -101,10 +99,14 @@
 
         <div class="story-grid">
           <aside class="story-note">
+            <div id="profileAvatarSlot" class="profile-avatar-slot" hidden>
+              <img id="profileAvatarImg" alt="Ảnh chân dung tác giả">
+            </div>
             <div class="big-number">55</div>
             <small>Tuổi đời · Một chặng mới</small>
             <p>Có những điều phải đi qua nửa đời người, ta mới hiểu: <strong>sức khỏe, gia đình, sự bình an và lòng tử tế</strong> quý giá đến nhường nào.</p>
             <p><strong>Không cần hơn người khác.</strong> Chỉ cần hôm nay tốt hơn chính mình của ngày hôm qua.</p>
+            <div id="storyProfileQuickInfo" class="story-profile-quick"></div>
           </aside>
 
           <article class="story-copy">
@@ -150,14 +152,14 @@
 
           <article class="milestone">
             <span class="badge">Tuổi 55 không rào cản</span>
-            <h3>Học AI & Công nghệ</h3>
+            <h3>Học AI &amp; Công nghệ</h3>
             <p>Từ người lạ lẫm với máy tính đến việc tự tìm tòi Prompt AI, học lập trình, dựng website và làm nội dung số. Chậm cũng được, miễn là còn tò mò và chịu bắt đầu.</p>
           </article>
 
           <article class="milestone">
             <span class="badge">Mỗi ngày mới</span>
             <h3>Lan tỏa điều tử tế</h3>
-            <p>Xây dựng góc nhỏ Chân Chất, viết nhật ký biết ơn, kết nối với những người bạn cùng chung chí hướng sống thật, sống tử tế và sống có ích.</p>
+            <p>Xây dựng góc nhỏ Chân Chất, viết nhật ký biết ơn, lưu giữ hình ảnh kỷ niệm và kết nối với những người bạn cùng chung chí hướng sống thật, sống tử tế.</p>
           </article>
         </div>
       </div>
@@ -206,28 +208,112 @@
       </div>
     </section>
 
-    <!-- SECTION 4: GÓC CHIA SẺ & BÀI VIẾT TOÀN VĂN -->
+    <!-- SECTION 4: GÓC CHIA SẺ & ĐÓNG GÓP BÀI VIẾT -->
     <section class="section posts" id="goc-viet">
       <div class="wrap">
         <div class="section-head">
           <span class="eyebrow">Góc chia sẻ tâm tình</span>
           <h2>Những chuyện nhỏ, những điều muốn gửi lại.</h2>
-          <p>Mỗi bài viết là một lời nhắc nhẹ nhàng để chúng ta sống sâu hơn, thương nhau nhiều hơn và chăm sóc cuộc đời mình tốt hơn.</p>
+          <p>Đọc những bài viết có sẵn hoặc tự tay viết thêm câu chuyện, kỷ niệm và hình ảnh của riêng bạn để lưu lại ngay trên góc chia sẻ này.</p>
+        </div>
+
+        <!-- KHUNG BỔ SUNG BÀI VIẾT MỚI -->
+        <div class="composer-card" id="postComposerCard">
+          <div class="composer-head">
+            <div>
+              <span class="eyebrow" style="margin-bottom: 4px;">Bổ sung bài viết mới</span>
+              <h3 id="postComposerTitle">✍️ Chia sẻ câu chuyện hoặc bài viết của bạn</h3>
+            </div>
+            <button type="button" class="tool-btn" id="togglePostComposerBtn" aria-expanded="true">
+              Thu gọn khung viết ▲
+            </button>
+          </div>
+
+          <form id="userPostForm" class="composer-form">
+            <input type="hidden" id="editingPostId" value="">
+            <div class="form-grid-2">
+              <div class="field-group">
+                <label for="postTitle">Tiêu đề bài viết <span class="req">*</span></label>
+                <input type="text" id="postTitle" placeholder="Ví dụ: Buổi sáng chạy bộ đầu tiên cùng gia đình" required>
+              </div>
+              <div class="field-group">
+                <label for="postCategory">Chuyên mục</label>
+                <select id="postCategory">
+                  <option value="health">🌿 Sức khỏe &amp; Thói quen</option>
+                  <option value="family">👨‍👩‍👧 Gia đình &amp; Tình nghĩa</option>
+                  <option value="learning">🧠 Học hỏi &amp; AI</option>
+                  <option value="philosophy">☀️ Triết lý sống</option>
+                  <option value="community">📝 Kỷ niệm &amp; Đời sống</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-grid-3">
+              <div class="field-group">
+                <label for="postAuthor">Tên tác giả / Người viết <span class="req">*</span></label>
+                <input type="text" id="postAuthor" placeholder="Ví dụ: Lăng Đình Cường hoặc tên của bạn" required>
+              </div>
+              <div class="field-group">
+                <label for="postPhone">Số điện thoại (tùy chọn)</label>
+                <input type="tel" id="postPhone" placeholder="Ví dụ: 0912 345 678">
+              </div>
+              <div class="field-group">
+                <label for="postAddress">Địa chỉ / Quê quán (tùy chọn)</label>
+                <input type="text" id="postAddress" placeholder="Ví dụ: Phú Thọ, Hà Nội...">
+              </div>
+            </div>
+
+            <div class="field-group">
+              <label for="postExcerpt">Tóm tắt ngắn (1–2 câu mở đầu)</label>
+              <input type="text" id="postExcerpt" placeholder="Nếu để trống, hệ thống sẽ tự lấy đoạn mở đầu của bài viết...">
+            </div>
+
+            <div class="form-grid-2">
+              <div class="field-group">
+                <label for="postImageFile">Chọn ảnh minh họa từ máy / điện thoại</label>
+                <input type="file" id="postImageFile" accept="image/*" class="file-input">
+              </div>
+              <div class="field-group">
+                <label for="postImageUrl">Hoặc dán đường link ảnh (URL)</label>
+                <input type="url" id="postImageUrl" placeholder="https://... (không bắt buộc)">
+              </div>
+            </div>
+
+            <div id="postImagePreviewWrap" class="image-preview-wrap" hidden>
+              <img id="postImagePreview" alt="Xem trước ảnh bài viết">
+              <button type="button" class="btn-remove-preview" id="removePostImageBtn">✕ Bỏ ảnh này</button>
+            </div>
+
+            <div class="field-group">
+              <label for="postContent">Nội dung bài viết <span class="req">*</span></label>
+              <textarea id="postContent" rows="5" placeholder="Viết những điều chân thành bạn muốn chia sẻ... (Mỗi lần xuống dòng sẽ thành một đoạn văn rõ ràng)" required></textarea>
+            </div>
+
+            <div class="composer-actions">
+              <button type="button" class="btn btn-ai" id="aiSuggestPostBtn">✨ AI gợi ý nội dung viết bài</button>
+              <div class="composer-submit-group">
+                <button type="button" class="btn btn-outline-dark" id="cancelEditPostBtn" hidden>Hủy sửa</button>
+                <button type="submit" class="btn btn-gold" id="submitPostBtn">📝 Đăng bài lên Góc chia sẻ</button>
+              </div>
+            </div>
+            <div class="note" id="postFormStatus">Bài viết mới sẽ được lưu an toàn trên thiết bị và hiển thị ngay trong danh sách bên dưới.</div>
+          </form>
         </div>
 
         <!-- Thanh tìm kiếm & Bộ lọc bài viết -->
         <div class="posts-filter-bar">
           <div class="filter-tags">
             <button class="filter-btn active" data-category="all">Tất cả bài viết</button>
-            <button class="filter-btn" data-category="health">🌿 Sức khỏe & Thói quen</button>
-            <button class="filter-btn" data-category="family">👨‍👩‍👧 Gia đình & Tình nghĩa</button>
-            <button class="filter-btn" data-category="learning">🧠 Học hỏi & AI</button>
+            <button class="filter-btn" data-category="health">🌿 Sức khỏe &amp; Thói quen</button>
+            <button class="filter-btn" data-category="family">👨‍👩‍👧 Gia đình &amp; Tình nghĩa</button>
+            <button class="filter-btn" data-category="learning">🧠 Học hỏi &amp; AI</button>
             <button class="filter-btn" data-category="philosophy">☀️ Triết lý sống</button>
+            <button class="filter-btn" data-category="community">📝 Đóng góp mới</button>
           </div>
 
           <div class="search-box">
             <span class="search-icon">🔍</span>
-            <input type="text" id="postSearch" placeholder="Tìm kiếm bài viết..." aria-label="Tìm kiếm bài viết">
+            <input type="text" id="postSearch" placeholder="Tìm kiếm bài viết, tác giả..." aria-label="Tìm kiếm bài viết">
           </div>
         </div>
 
@@ -238,7 +324,73 @@
       </div>
     </section>
 
-    <!-- SECTION 5: SỔ TAY BIẾT ƠN TƯƠNG TÁC (GRATITUDE JOURNAL) -->
+    <!-- SECTION 5: THƯ VIỆN HÌNH ẢNH & KHOẢNH KHẮC ĐỜI THƯỜNG -->
+    <section class="section gallery-section" id="thu-vien-anh">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="eyebrow">Thư viện hình ảnh &amp; Kỷ niệm</span>
+          <h2>Lưu giữ từng khoảnh khắc bình dị đáng nhớ.</h2>
+          <p>Bạn có thể tải ảnh từ máy tính hoặc điện thoại lên đây, bổ sung địa điểm, số điện thoại liên hệ và lời kể phía sau mỗi bức ảnh.</p>
+        </div>
+
+        <div class="composer-card gallery-composer">
+          <form id="photoUploadForm" class="composer-form">
+            <div class="form-grid-2">
+              <div class="field-group">
+                <label for="photoFileInput">Chọn hình ảnh từ máy / điện thoại <span class="req">*</span></label>
+                <input type="file" id="photoFileInput" accept="image/*" multiple class="file-input">
+                <small class="field-hint">Hỗ trợ chọn 1 hoặc nhiều ảnh cùng lúc, tự động tối ưu dung lượng.</small>
+              </div>
+              <div class="field-group">
+                <label for="photoUrlInput">Hoặc nhập đường link ảnh (URL)</label>
+                <input type="url" id="photoUrlInput" placeholder="https://... (nếu không tải ảnh từ máy)">
+              </div>
+            </div>
+
+            <div id="photoPreviewWrap" class="photo-multi-preview" hidden></div>
+
+            <div class="form-grid-2">
+              <div class="field-group">
+                <label for="photoTitle">Tiêu đề / Tên bức ảnh <span class="req">*</span></label>
+                <input type="text" id="photoTitle" placeholder="Ví dụ: Bình minh trên đường chạy 21km Đền Hùng" required>
+              </div>
+              <div class="field-group">
+                <label for="photoAuthor">Người chia sẻ</label>
+                <input type="text" id="photoAuthor" placeholder="Ví dụ: Lăng Đình Cường">
+              </div>
+            </div>
+
+            <div class="form-grid-2">
+              <div class="field-group">
+                <label for="photoPhone">Số điện thoại (tùy chọn)</label>
+                <input type="tel" id="photoPhone" placeholder="Ví dụ: 0912 345 678">
+              </div>
+              <div class="field-group">
+                <label for="photoAddress">Địa chỉ / Địa điểm chụp</label>
+                <input type="text" id="photoAddress" placeholder="Ví dụ: Khu di tích Đền Hùng, Phú Thọ">
+              </div>
+            </div>
+
+            <div class="field-group">
+              <label for="photoCaption">Câu chuyện / Chú thích cho hình ảnh</label>
+              <textarea id="photoCaption" rows="3" placeholder="Ghi lại cảm xúc, kỷ niệm hoặc thông tin bạn muốn nhắn gửi kèm bức ảnh..."></textarea>
+            </div>
+
+            <div class="composer-actions">
+              <button type="button" class="btn btn-ai" id="aiSuggestPhotoBtn">✨ AI gợi ý chú thích ảnh</button>
+              <button type="submit" class="btn btn-gold">🖼️ Lưu vào Thư viện ảnh</button>
+            </div>
+            <div class="note" id="photoFormStatus">Hình ảnh được nén tối ưu và lưu trực tiếp trong bộ nhớ trình duyệt (IndexedDB).</div>
+          </form>
+        </div>
+
+        <div class="photo-gallery-grid" id="photoGalleryGrid">
+          <!-- Render tự động bởi main.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 6: SỔ TAY BIẾT ƠN TƯƠNG TÁC (GRATITUDE JOURNAL) -->
     <section class="section gratitude-section" id="so-tay">
       <div class="wrap">
         <div class="section-head">
@@ -263,7 +415,7 @@
       </div>
     </section>
 
-    <!-- SECTION 6: LỜI NHẮN GỬI (MANIFESTO) -->
+    <!-- SECTION 7: LỜI NHẮN GỬI (MANIFESTO) -->
     <section class="manifesto">
       <div class="wrap">
         <span class="eyebrow" style="color: var(--gold);">Lời nhắn gửi chân tình</span>
@@ -273,38 +425,159 @@
       </div>
     </section>
 
-    <!-- SECTION 7: KẾT NỐI CHÂN THÀNH -->
+    <!-- SECTION 8: KẾT NỐI CHÂN THÀNH & BỔ SUNG THÔNG TIN LIÊN HỆ -->
     <section class="section" id="ket-noi">
       <div class="wrap">
         <div class="section-head">
-          <span class="eyebrow">Kết nối chân thành</span>
-          <h2>Ta có thể học được điều gì từ câu chuyện của nhau?</h2>
-          <p>Hãy để lại một lời nhắn hoặc một chủ đề bạn muốn cùng trao đổi. Bản lưu sẽ được tạo ngay trên máy của bạn để lưu giữ kỷ niệm.</p>
+          <span class="eyebrow">Thông tin cá nhân &amp; Kết nối chân thành</span>
+          <h2>Bổ sung thông tin liên hệ &amp; Gửi lời nhắn</h2>
+          <p>Bạn có thể trực tiếp cập nhật hồ sơ thông tin liên hệ hiển thị trên trang (Số điện thoại, Địa chỉ, Email, Zalo/Facebook...) hoặc gửi lời nhắn kèm ảnh kỷ niệm.</p>
         </div>
 
         <div class="contact-grid">
+          <!-- CỘT TRÁI: THẺ THÔNG TIN LIÊN HỆ CÓ THỂ BỔ SUNG / CHỈNH SỬA -->
           <div>
-            <h3 style="font-size: 30px; color: var(--forest); margin-bottom: 16px;">Một góc nhỏ dành cho người thích sống thật.</h3>
-            <p style="font-size: 17px; line-height: 1.8; color: var(--ink-light); margin-bottom: 20px;">Tôi rất trân trọng cơ hội được kết nối với những người bạn đang quan tâm đến sức khỏe tự nhiên, gia đình, đạo làm con, học hỏi công nghệ và cách lan tỏa giá trị tử tế trên không gian mạng.</p>
-            
-            <p><strong>Những chủ đề chúng ta có thể cùng đàm đạo:</strong></p>
-            <ul style="padding-left: 20px; line-height: 2; color: var(--muted); margin-top: 10px;">
-              <li>Thói quen thở sâu, đi bộ và rèn luyện thể lực sau biến cố bệnh tật.</li>
-              <li>Kinh nghiệm tập luyện để hoàn thành 21km Marathon Đền Hùng ở tuổi 55.</li>
-              <li>Cách một người trung niên học AI và làm chủ công cụ số từ con số không.</li>
-              <li>Chữ "Hiếu" với cha mẹ già và cách giữ lửa ấm trong hôn nhân dài lâu.</li>
-            </ul>
+            <div class="profile-info-card" id="ownerProfileCard">
+              <div class="profile-card-top">
+                <div>
+                  <span class="eyebrow" style="margin-bottom: 4px;">Hồ sơ &amp; Thông tin bổ sung</span>
+                  <h3 id="displayProfileName">Lăng Đình Cường</h3>
+                </div>
+                <button type="button" class="tool-btn" id="toggleEditProfileBtn">✏️ Bổ sung / Sửa</button>
+              </div>
+
+              <div id="profileDisplayView" class="profile-details-list">
+                <!-- Render tự động bởi main.js -->
+              </div>
+
+              <form id="ownerProfileForm" class="profile-edit-form" hidden>
+                <div class="field-group">
+                  <label for="profName">Họ và tên / Danh xưng</label>
+                  <input type="text" id="profName" placeholder="Lăng Đình Cường">
+                </div>
+                <div class="form-grid-2">
+                  <div class="field-group">
+                    <label for="profPhone">Số điện thoại</label>
+                    <input type="tel" id="profPhone" placeholder="Nhập số điện thoại...">
+                  </div>
+                  <div class="field-group">
+                    <label for="profEmail">Email</label>
+                    <input type="email" id="profEmail" placeholder="Nhập địa chỉ email...">
+                  </div>
+                </div>
+                <div class="field-group">
+                  <label for="profAddress">Địa chỉ</label>
+                  <input type="text" id="profAddress" placeholder="Nhập địa chỉ nhà hoặc nơi sinh sống...">
+                </div>
+                <div class="form-grid-2">
+                  <div class="field-group">
+                    <label for="profZalo">Zalo / Facebook / Kênh khác</label>
+                    <input type="text" id="profZalo" placeholder="Số Zalo hoặc link Facebook...">
+                  </div>
+                  <div class="field-group">
+                    <label for="profJob">Nghề nghiệp / Sở thích</label>
+                    <input type="text" id="profJob" placeholder="Ví dụ: Chạy bộ 21km, Học AI...">
+                  </div>
+                </div>
+                <div class="field-group">
+                  <label for="profAvatarFile">Ảnh đại diện (hiển thị ở mục Câu chuyện &amp; Hồ sơ)</label>
+                  <input type="file" id="profAvatarFile" accept="image/*" class="file-input">
+                </div>
+                <div class="field-group">
+                  <label for="profBio">Thông tin bổ sung / Lời giới thiệu thêm</label>
+                  <textarea id="profBio" rows="3" placeholder="Thêm ghi chú, giờ tiện liên hệ hoặc câu nói tâm đắc..."></textarea>
+                </div>
+                <div class="composer-actions">
+                  <button type="button" class="btn btn-outline-dark" id="cancelProfileEditBtn">Hủy</button>
+                  <button type="submit" class="btn btn-gold">💾 Lưu thông tin</button>
+                </div>
+              </form>
+            </div>
+
+            <div class="topics-box">
+              <p><strong>Những chủ đề chúng ta có thể cùng đàm đạo:</strong></p>
+              <ul>
+                <li>Thói quen thở sâu, đi bộ và rèn luyện thể lực sau biến cố bệnh tật.</li>
+                <li>Kinh nghiệm tập luyện để hoàn thành 21km Marathon Đền Hùng ở tuổi 55.</li>
+                <li>Cách một người trung niên học AI và làm chủ công cụ số từ con số không.</li>
+                <li>Chữ "Hiếu" với cha mẹ già và cách giữ lửa ấm trong hôn nhân dài lâu.</li>
+              </ul>
+            </div>
           </div>
 
-          <form class="contact-card" id="messageForm">
-            <h3>Gửi lời nhắn</h3>
-            <p style="margin-bottom: 14px;">Chia sẻ đôi dòng tâm tư của bạn với chú Cường:</p>
-            <input id="name" name="name" placeholder="Họ và tên của bạn" required>
-            <input id="email" name="email" type="email" placeholder="Địa chỉ Email (để tiện phản hồi)">
-            <textarea id="message" name="message" placeholder="Bạn muốn chia sẻ hoặc hỏi chú Cường điều gì?" required></textarea>
-            <button class="btn btn-gold" type="submit" style="width: 100%; margin-top: 8px;">Tạo & Lưu Lời Nhắn</button>
-            <div class="note" id="formNote">Lời nhắn sẽ được tạo bản lưu trực tiếp trên thiết bị của bạn.</div>
-          </form>
+          <!-- CỘT PHẢI: FORM BỔ SUNG THÔNG TIN KHÁCH & GỬI LỜI NHẮN -->
+          <div>
+            <form class="contact-card" id="messageForm">
+              <h3>Gửi thông tin &amp; Lời nhắn</h3>
+              <p style="margin-bottom: 14px;">Điền thông tin liên hệ và chia sẻ đôi dòng tâm tư của bạn:</p>
+
+              <div class="field-group">
+                <label for="name">Họ và tên <span class="req">*</span></label>
+                <input id="name" name="name" placeholder="Họ và tên của bạn" required>
+              </div>
+
+              <div class="form-grid-2">
+                <div class="field-group">
+                  <label for="phone">Số điện thoại</label>
+                  <input id="phone" name="phone" type="tel" placeholder="Số điện thoại / Zalo">
+                </div>
+                <div class="field-group">
+                  <label for="email">Địa chỉ Email</label>
+                  <input id="email" name="email" type="email" placeholder="Email (để tiện phản hồi)">
+                </div>
+              </div>
+
+              <div class="field-group">
+                <label for="address">Địa chỉ / Tỉnh thành</label>
+                <input id="address" name="address" placeholder="Ví dụ: Số nhà, xã/phường, quận/huyện, tỉnh/thành phố">
+              </div>
+
+              <div class="field-group">
+                <label for="extraInfo">Thông tin thêm (Tuổi, nghề nghiệp, hoặc chủ đề quan tâm)</label>
+                <input id="extraInfo" name="extraInfo" placeholder="Ví dụ: 48 tuổi, yêu thích chạy bộ &amp; học công nghệ">
+              </div>
+
+              <div class="field-group">
+                <label for="contactImageInput">Đính kèm hình ảnh (tùy chọn)</label>
+                <input id="contactImageInput" type="file" accept="image/*" class="file-input">
+              </div>
+              <div id="contactImagePreviewWrap" class="image-preview-wrap" hidden>
+                <img id="contactImagePreview" alt="Ảnh đính kèm lời nhắn">
+                <button type="button" class="btn-remove-preview" id="removeContactImageBtn">✕ Bỏ ảnh</button>
+              </div>
+
+              <div class="field-group">
+                <label for="message">Nội dung chia sẻ / Lời nhắn <span class="req">*</span></label>
+                <textarea id="message" name="message" placeholder="Bạn muốn bổ sung thông tin, chia sẻ câu chuyện hoặc hỏi chú Cường điều gì?" required></textarea>
+              </div>
+
+              <button class="btn btn-gold" type="submit" style="width: 100%; margin-top: 8px;">💾 Lưu Thông Tin &amp; Tạo Lời Nhắn</button>
+              <div class="note" id="formNote">Thông tin và lời nhắn sẽ được lưu vào danh bạ trên thiết bị của bạn và có thể tải về file văn bản.</div>
+            </form>
+
+            <!-- DANH SÁCH THÔNG TIN & LỜI NHẮN ĐÃ LƯU -->
+            <div class="saved-contacts-box" id="savedContactsBox">
+              <div class="saved-contacts-head">
+                <h4>📒 Danh bạ &amp; Lời nhắn đã lưu (<span id="savedContactsCount">0</span>)</h4>
+              </div>
+              <div id="savedContactsList" class="saved-contacts-list">
+                <!-- Render tự động bởi main.js -->
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- THANH SAO LƯU & QUẢN LÝ DỮ LIỆU -->
+        <div class="data-sync-bar">
+          <div class="data-sync-info">
+            <strong>📦 Sao lưu &amp; Đồng bộ dữ liệu cá nhân (v1.1)</strong>
+            <span id="dataStatsSummary">Đang tải thống kê dữ liệu...</span>
+          </div>
+          <div class="data-sync-actions">
+            <button type="button" class="tool-btn" id="exportDataBtn">📥 Xuất bản sao lưu (.json)</button>
+            <label class="tool-btn import-label" for="importDataInput">📤 Khôi phục từ file (.json)</label>
+            <input type="file" id="importDataInput" accept=".json,application/json" hidden>
+          </div>
         </div>
       </div>
     </section>
@@ -319,7 +592,7 @@
         <span>CƯỜNG CHÂN CHẤT</span>
       </div>
       <div class="footer-small">SỐNG THẬT · SỐNG TỬ TẾ · SỐNG CÓ ÍCH</div>
-      <div class="footer-small">© <span id="year">2026</span> Lăng Đình Cường. Phiên bản v1.0</div>
+      <div class="footer-small">© <span id="year">2026</span> Lăng Đình Cường. Phiên bản v1.1</div>
     </div>
   </footer>
 
@@ -339,12 +612,25 @@
       </div>
 
       <div class="modal-footer">
-        <button class="btn btn-outline" id="modalSpeakBtn" style="color: var(--forest); border-color: var(--line);">
+        <button class="btn btn-outline-dark" id="modalSpeakBtn">
           🔊 Nghe đọc bài
         </button>
         <button class="btn btn-gold" id="modalAskAIBtn">
           💬 Hỏi AI Chú Cường về bài này
         </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL XEM ẢNH LỚN (LIGHTBOX) -->
+  <div class="article-modal" id="photoModal" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="modal-content photo-modal-content">
+      <div class="modal-header">
+        <span class="eyebrow" style="margin-bottom: 0;">Khoảnh khắc Chân Chất</span>
+        <button class="modal-close" id="photoModalClose" aria-label="Đóng ảnh">✕</button>
+      </div>
+      <div class="modal-body" id="photoModalBody">
+        <!-- Ảnh và chi tiết nạp động -->
       </div>
     </div>
   </div>
@@ -364,7 +650,7 @@
         <div class="ai-avatar">C</div>
         <div class="ai-header-title">
           <h4>Chú Cường (AI Tâm Tình)</h4>
-          <span>Đang trực tuyến · Sống thật & Tử tế</span>
+          <span>Đang trực tuyến · Sống thật &amp; Tử tế</span>
         </div>
       </div>
       <div class="ai-header-actions">
@@ -381,15 +667,15 @@
     <!-- Gợi ý câu hỏi nhanh -->
     <div style="padding: 0 16px 8px; background: var(--cream);">
       <div class="quick-prompts">
+        <button class="quick-chip" data-prompt="Làm sao để thêm số điện thoại, địa chỉ, hình ảnh và bài viết lên web?">📝 Hướng dẫn thêm thông tin</button>
         <button class="quick-chip" data-prompt="Bí quyết chú Cường chinh phục 21km ở tuổi 55?">🏃‍♂️ Chạy 21km ở tuổi 55</button>
         <button class="quick-chip" data-prompt="Chú Cường học AI như thế nào khi đã 55 tuổi?">🧠 Học AI từ số 0</button>
-        <button class="quick-chip" data-prompt="Làm sao để giữ tâm an nhiên và sống biết đủ?">🌿 Sống an nhiên & Biết đủ</button>
         <button class="quick-chip" data-prompt="Chú Cường phục hồi sức khỏe từ 39kg ra sao?">🫁 Vượt qua 39kg</button>
       </div>
     </div>
 
     <div class="ai-chat-footer">
-      <input type="text" id="aiChatInput" placeholder="Tâm sự cùng chú Cường..." aria-label="Nhập tin nhắn">
+      <input type="text" id="aiChatInput" placeholder="Tâm sự hoặc hỏi chú Cường..." aria-label="Nhập tin nhắn">
       <button class="ai-send-btn" id="aiSendBtn" aria-label="Gửi tin nhắn">➤</button>
     </div>
   </div>

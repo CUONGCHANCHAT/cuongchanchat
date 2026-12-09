@@ -1,6 +1,7 @@
 /**
- * CƯỜNG CHÂN CHẤT — AI TÂM TÌNH (v1.0)
- * Trợ lý ảo đối thoại thông minh mô phỏng tư tưởng và văn phong chú Lăng Đình Cường
+ * CƯỜNG CHÂN CHẤT — AI TÂM TÌNH (v1.1)
+ * Trợ lý ảo đối thoại thông minh mô phỏng tư tưởng, văn phong chú Lăng Đình Cường
+ * Hỗ trợ gợi ý viết bài, chú thích ảnh và hướng dẫn sử dụng các ô bổ sung dữ liệu.
  */
 
 class CuongChanChatAI {
@@ -8,12 +9,19 @@ class CuongChanChatAI {
     this.historyKey = 'ccc_chat_history_v1';
     this.speechEnabled = true;
     this.isResponding = false;
-    
-    // Knowledge Base phong phú dựa trên trải nghiệm đời thực của chú Lăng Đình Cường
+
     this.knowledge = [
       {
+        keywords: ['thêm thông tin', 'số điện thoại', 'địa chỉ', 'đăng bài', 'thêm ảnh', 'tải ảnh', 'hướng dẫn', 'bổ sung'],
+        response: `Ở phiên bản v1.1 này, bạn có thể tự bổ sung mọi thông tin rất dễ dàng ngay trên trang:\n• Thêm bài viết & ảnh minh họa: ngay tại mục "Góc chia sẻ" (#goc-viet), điền tiêu đề, tên, SĐT, địa chỉ, chọn ảnh rồi bấm "Đăng bài".\n• Thêm nhiều hình ảnh kỷ niệm: kéo xuống mục "Thư viện hình ảnh" (#thu-vien-anh).\n• Cập nhật Số điện thoại, Địa chỉ, Email, Ảnh đại diện của riêng bạn: bấm nút "✏️ Bổ sung / Sửa" trong thẻ Hồ sơ ở mục "Kết nối" (#ket-noi), hoặc điền vào form gửi thông tin bên cạnh.`
+      },
+      {
+        keywords: ['sao lưu', 'backup', 'xuất dữ liệu', 'nhập dữ liệu', 'json', 'mất dữ liệu'],
+        response: `Toàn bộ bài viết, hình ảnh, số điện thoại và lời nhắn bạn thêm được lưu an toàn ngay trên trình duyệt thiết bị (IndexedDB & LocalStorage). Cuối mục "Kết nối", bạn có thể bấm "📥 Xuất bản sao lưu (.json)" để tải toàn bộ kỷ niệm về máy tính hoặc chuyển sang điện thoại khác bất cứ lúc nào.`
+      },
+      {
         keywords: ['chào', 'hello', 'hi', 'bác', 'chú', 'alo', 'chào chú', 'chào bạn'],
-        response: `Chào bạn! Chú là Lăng Đình Cường đây. Rất vui được gặp bạn ở góc nhỏ Chân Chất này. Hôm nay sức khỏe và tinh thần của bạn thế nào? Cứ tự nhiên tâm sự cùng chú nhé!`
+        response: `Chào bạn! Chú là Lăng Đình Cường đây. Rất vui được gặp bạn ở góc nhỏ Chân Chất phiên bản v1.1. Bạn có thể tâm sự cùng chú, hoặc tự tay đăng thêm bài viết, hình ảnh và thông tin liên hệ của mình lên trang nhé!`
       },
       {
         keywords: ['21km', 'chạy', 'marathon', 'đền hùng', 'chạy bộ', 'về nguồn', 'huy chương'],
@@ -87,15 +95,12 @@ class CuongChanChatAI {
     if (this.launcher) {
       this.launcher.addEventListener('click', () => this.toggleWindow());
     }
-
     if (this.closeBtn) {
       this.closeBtn.addEventListener('click', () => this.toggleWindow(false));
     }
-
     if (this.clearBtn) {
       this.clearBtn.addEventListener('click', () => this.clearHistory());
     }
-
     if (this.speechBtn) {
       this.speechBtn.addEventListener('click', () => {
         this.speechEnabled = !this.speechEnabled;
@@ -103,11 +108,9 @@ class CuongChanChatAI {
         this.speechBtn.title = this.speechEnabled ? 'Đang bật đọc tiếng' : 'Đã tắt đọc tiếng';
       });
     }
-
     if (this.sendBtn) {
       this.sendBtn.addEventListener('click', () => this.handleSend());
     }
-
     if (this.input) {
       this.input.addEventListener('keydown', (e) => {
         if (e.key === 'Enter') {
@@ -117,15 +120,13 @@ class CuongChanChatAI {
       });
     }
 
-    // Quick chips
     document.querySelectorAll('.quick-chip').forEach(chip => {
       chip.addEventListener('click', (e) => {
-        const text = e.target.getAttribute('data-prompt') || e.target.textContent;
+        const text = e.currentTarget.getAttribute('data-prompt') || e.currentTarget.textContent;
         this.sendMessage(text);
       });
     });
 
-    // Global trigger buttons (ví dụ: nút "Trò chuyện cùng AI Chân Chất" ở Hero)
     document.querySelectorAll('[data-open-ai]').forEach(btn => {
       btn.addEventListener('click', (e) => {
         e.preventDefault();
@@ -176,13 +177,19 @@ class CuongChanChatAI {
       if (this.speechEnabled) {
         this.speak(reply);
       }
-    }, 650);
+    }, 550);
   }
 
   generateResponse(input) {
     const lower = input.toLowerCase().trim();
 
-    // Check knowledge base
+    if (lower.includes('thống kê') || lower.includes('bao nhiêu bài') || lower.includes('dữ liệu của tôi')) {
+      const statsEl = document.getElementById('dataStatsSummary');
+      if (statsEl && statsEl.textContent) {
+        return `Hiện tại trên góc nhỏ của bạn đang có: ${statsEl.textContent}. Bạn có thể tiếp tục viết bài, tải thêm hình ảnh hoặc xuất file sao lưu bất kỳ lúc nào nhé!`;
+      }
+    }
+
     for (const item of this.knowledge) {
       const match = item.keywords.some(k => lower.includes(k));
       if (match) {
@@ -190,15 +197,62 @@ class CuongChanChatAI {
       }
     }
 
-    // Randomized warm default response
     const randIndex = Math.floor(Math.random() * this.defaultResponses.length);
     return this.defaultResponses[randIndex];
+  }
+
+  /**
+   * Gợi ý dàn ý và nội dung bài viết chân chất theo tiêu đề & chuyên mục
+   */
+  suggestArticleDraft(title, category) {
+    const cleanTitle = (title || '').trim();
+    const topicTitle = cleanTitle || 'Một ngày bình an và những điều đáng trân trọng';
+
+    const templates = {
+      health: {
+        title: cleanTitle || 'Mười lăm phút vận động mỗi sáng để giữ thân khỏe tâm an',
+        excerpt: 'Sức khỏe không đến từ những điều cao siêu, mà bắt đầu từ từng nhịp thở chậm, bữa cơm lành và bước chân kiên trì mỗi ngày.',
+        content: `Hôm nay tôi muốn ghi lại vài suy nghĩ về chủ đề "${topicTitle}".\n\nĐi qua những lúc cơ thể mệt mỏi mới thấm thía rằng: còn khỏe để tự bước đi, tự thở nhẹ nhàng và tự làm việc mình thích đã là một món quà vô giá.\n\nMỗi buổi sáng, chỉ cần dành 15–20 phút đi bộ dưới nắng sớm, hít thở sâu và uống một ly nước ấm, ta sẽ thấy tinh thần nhẹ nhõm hơn hẳn. Đừng đợi đến khi đau ốm mới biết thương lấy cơ thể mình.\n\nMong rằng những dòng chia sẻ nhỏ này sẽ tiếp thêm cho bạn động lực rèn luyện mỗi ngày!`
+      },
+      family: {
+        title: cleanTitle || 'Bữa cơm gia đình và những lời hỏi thăm giản dị',
+        excerpt: 'Đi khắp muôn nơi, điều ấm áp nhất vẫn là tiếng cười nói bên mâm cơm nhà và sự quan tâm chân thành dành cho người thân.',
+        content: `Nghĩ về "${topicTitle}", lòng tôi lại thấy ấm áp lạ thường.\n\nTrong guồng quay bận rộn của cuộc sống, nhiều khi ta mải miết với công việc mà quên mất một cuộc gọi về cho cha mẹ, một lời cảm ơn dành cho người bạn đời hay một cái ôm dành cho con cháu.\n\nGia đình không cần những điều xa hoa. Chỉ cần lúc sum họp biết lắng nghe nhau, lúc giận hờn biết nhường nhau một câu, thế là đủ giữ ngọn lửa ấm suốt nhiều năm tháng.`
+      },
+      learning: {
+        title: cleanTitle || 'Không bao giờ là quá muộn để học một điều mới',
+        excerpt: 'Chỉ cần giữ lòng tò mò và kiên nhẫn từng bước nhỏ, tuổi tác không thể ngăn cản ta khám phá công nghệ và tri thức mới.',
+        content: `Khi bắt đầu tìm hiểu về "${topicTitle}", thú thật lúc đầu tôi cũng gặp không ít bỡ ngỡ.\n\nNhưng rồi tôi tự nhủ: mình học không phải để hơn thua với ai, mà để đầu óc luôn linh hoạt, để hiểu thêm thế giới hôm nay và kết nối gần hơn với con cháu.\n\nMỗi ngày học một chút, ghi chép lại cẩn thận, sai thì làm lại — dần dần những thứ từng tưởng như xa lạ lại trở thành người bạn đồng hành hữu ích.`
+      },
+      philosophy: {
+        title: cleanTitle || 'Giữ tâm an nhiên giữa những ngày nhiều biến động',
+        excerpt: 'Sống chậm lại một nhịp, biết đủ với những gì mình có và giữ trọn lòng tử tế là gốc rễ của sự bình yên.',
+        content: `Có những lúc ngồi lặng yên nghĩ về "${topicTitle}", tôi nhận ra phần lớn âu lo của con người đến từ việc quá mong cầu những điều ngoài tầm tay.\n\nKhi ta biết ơn những điều bình dị đang có, làm tốt phần việc hôm nay với sự chân thật và không làm khó ai, tự khắc tâm trí sẽ nhẹ nhàng.\n\nChúc cho mỗi người đọc được những dòng này luôn giữ được ánh sáng ấm áp trong tim mình.`
+      },
+      community: {
+        title: cleanTitle || 'Một kỷ niệm đẹp muốn lưu giữ cùng bạn bè',
+        excerpt: 'Mỗi chặng đường đi qua đều để lại những dấu ấn khó quên — xin lưu lại đây làm kỷ niệm chân thành.',
+        content: `Hôm nay tôi ghi lại câu chuyện "${topicTitle}" vào góc nhỏ này để sau này có dịp đọc lại và mỉm cười.\n\nCuộc sống đẹp lên từ những khoảnh khắc đời thường: một buổi gặp gỡ thân tình, một chuyến đi đáng nhớ, hay một lời động viên đúng lúc.\n\nCảm ơn những người đã đồng hành và mang lại niềm vui cho chặng đường này!`
+      }
+    };
+
+    return templates[category] || templates.community;
+  }
+
+  /**
+   * Gợi ý chú thích ấm áp cho hình ảnh
+   */
+  suggestPhotoCaption(title, address) {
+    const cleanTitle = (title || '').trim() || 'khoảnh khắc bình dị';
+    const placePart = address && address.trim() ? ` tại ${address.trim()}` : '';
+    return `Lưu lại kỷ niệm "${cleanTitle}"${placePart}. Những khoảnh khắc chân thật và bình yên bên người thân, bạn bè luôn là tài sản quý giá nhất theo ta suốt chặng đường đời.`;
   }
 
   appendMessage(sender, text) {
     if (!this.chatBody) return;
     const bubble = document.createElement('div');
     bubble.className = `chat-bubble ${sender}`;
+    bubble.style.whiteSpace = 'pre-line';
     bubble.textContent = text;
     this.chatBody.appendChild(bubble);
     this.scrollToBottom();
@@ -239,12 +293,9 @@ class CuongChanChatAI {
     try {
       const history = JSON.parse(localStorage.getItem(this.historyKey) || '[]');
       if (history.length > 0) {
-        history.forEach(item => {
-          this.appendMessage(item.sender, item.text);
-        });
+        history.forEach(item => this.appendMessage(item.sender, item.text));
       } else {
-        // Welcome message
-        this.appendMessage('bot', 'Chào bạn, chú là Lăng Đình Cường. Chú lập góc nhỏ này để chia sẻ về sức khỏe, marathon, gia đình và hành trình học hỏi ở tuổi 55. Bạn có điều gì muốn tâm tình cùng chú hôm nay không?');
+        this.appendMessage('bot', 'Chào bạn, chú là Lăng Đình Cường. Ở phiên bản v1.1 này, bạn có thể tự bổ sung thông tin (số điện thoại, địa chỉ), tải lên hình ảnh kỷ niệm và đăng bài viết mới ngay trên trang. Bạn cần chú hỗ trợ hay tâm sự điều gì hôm nay?');
       }
     } catch (e) {
       this.appendMessage('bot', 'Chào bạn, chú là Lăng Đình Cường. Rất vui được đón tiếp bạn ghé thăm!');
@@ -265,7 +316,7 @@ class CuongChanChatAI {
     if (!('speechSynthesis' in window) || !this.speechEnabled) return;
     try {
       window.speechSynthesis.cancel();
-      const cleanText = text.replace(/[*#_~]/g, '');
+      const cleanText = text.replace(/[*#_~•]/g, '');
       const utter = new SpeechSynthesisUtterance(cleanText);
       utter.lang = 'vi-VN';
       utter.rate = 0.95;
@@ -277,7 +328,6 @@ class CuongChanChatAI {
   }
 }
 
-// Khởi tạo khi DOM đã tải xong
 document.addEventListener('DOMContentLoaded', () => {
   window.cuongChanChatAI = new CuongChanChatAI();
 });
